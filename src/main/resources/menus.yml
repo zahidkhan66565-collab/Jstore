@@ -1,0 +1,474 @@
+# ============================================================
+#  JStore - menus.yml
+#  Every menu: title, rows (1-6), filler, content-slots, buttons, items.
+#  Slots count from 0 (top-left). Row r starts at slot r*9.
+#
+#  buttons : fixed buttons with a slot (close, back, next-page ...).
+#  items   : templates for generated entries (categories, products, orders). They have no slot.
+#  content-slots : slots used to place entries that have no explicit slot in products.yml.
+#  Placeholders are written {like_this}; each menu lists the ones it supports.
+#  Colour codes (&a) and hex colours (&#RRGGBB) are supported. No resource pack needed.
+# ============================================================
+
+# ---------------- Category list ----------------
+# Placeholders: {page} {pages}.  Category item: {name} {id} {count} and the line {description}.
+main:
+  title: "&8JStore &7- Categories"
+  rows: 3
+  filler:
+    enabled: true
+    material: GRAY_STAINED_GLASS_PANE
+    name: " "
+  content-slots: [10, 11, 12, 13, 14, 15, 16]
+  buttons:
+    previous-page:
+      slot: 18
+      material: ARROW
+      name: "&ePrevious page"
+      lore:
+        - "&7Page {page}/{pages}"
+    my-orders:
+      slot: 20
+      material: BOOK
+      name: "&bMy orders"
+      lore:
+        - "&7View your purchase orders"
+    close:
+      slot: 22
+      material: BARRIER
+      name: "&cClose"
+    admin-panel:
+      slot: 24
+      material: COMMAND_BLOCK
+      name: "&cAdmin panel"
+      lore:
+        - "&7Manage orders and products"
+    next-page:
+      slot: 26
+      material: ARROW
+      name: "&eNext page"
+      lore:
+        - "&7Page {page}/{pages}"
+  items:
+    category:
+      name: "{name}"
+      lore:
+        - "{description}"
+        - ""
+        - "&7Products: &f{count}"
+        - "&aClick to browse"
+
+# ---------------- Products of a category ----------------
+# Placeholders: {category} {page} {pages}.  Product item: {name} {id} {category} {price} and {description}.
+category:
+  title: "&8{category} &7- {page}/{pages}"
+  rows: 4
+  filler:
+    enabled: true
+    material: GRAY_STAINED_GLASS_PANE
+    name: " "
+  content-slots: [10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25]
+  buttons:
+    previous-page:
+      slot: 27
+      material: ARROW
+      name: "&ePrevious page"
+      lore:
+        - "&7Page {page}/{pages}"
+    back:
+      slot: 30
+      material: ARROW
+      name: "&7Back to categories"
+    close:
+      slot: 32
+      material: BARRIER
+      name: "&cClose"
+    next-page:
+      slot: 35
+      material: ARROW
+      name: "&eNext page"
+      lore:
+        - "&7Page {page}/{pages}"
+  items:
+    product:
+      name: "{name}"
+      lore:
+        - "{description}"
+        - ""
+        - "&7Price: &e{price}"
+        - "&aClick to buy"
+
+# ---------------- Purchase confirmation ----------------
+# Placeholders: {product} {price} {category}.  'product-display' uses the product placeholders.
+confirm:
+  title: "&8Confirm purchase"
+  rows: 3
+  filler:
+    enabled: true
+    material: GRAY_STAINED_GLASS_PANE
+    name: " "
+  buttons:
+    confirm:
+      slot: 11
+      material: LIME_WOOL
+      name: "&aConfirm purchase"
+      lore:
+        - "&7Buy &f{product} &7for &e{price}"
+        - "&7This creates an order that staff must approve."
+        - "&7Nothing is delivered until then."
+    product-display:
+      slot: 13
+      material: PAPER
+      name: "{{name}}"
+      lore:
+        - "{{description}}"
+        - ""
+        - "&7Price: &e{{price}}"
+    cancel:
+      slot: 15
+      material: RED_WOOL
+      name: "&cCancel"
+
+# ---------------- My orders (player) ----------------
+# Placeholders: {page} {pages} {total}.  Order items: {id} {player} {product} {category} {price} {status}
+# {status_color} {created} {processed} {admin} {reference} {delivery} {error} and the line {actions}.
+orders:
+  title: "&8My orders &7- {page}/{pages}"
+  rows: 6
+  filler:
+    enabled: true
+    material: GRAY_STAINED_GLASS_PANE
+    name: " "
+  content-slots: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44]
+  buttons:
+    previous-page:
+      slot: 45
+      material: ARROW
+      name: "&ePrevious page"
+      lore:
+        - "&7Page {page}/{pages}"
+    back:
+      slot: 48
+      material: ARROW
+      name: "&7Back to the store"
+    close:
+      slot: 50
+      material: BARRIER
+      name: "&cClose"
+    next-page:
+      slot: 53
+      material: ARROW
+      name: "&eNext page"
+      lore:
+        - "&7Page {page}/{pages}"
+  items:
+    pending:
+      material: YELLOW_WOOL
+      name: "&e#{id} &8- {status_color}{status}"
+      lore:
+      - "&7Product: &f{product}"
+      - "&7Price: &f{price}"
+      - "&7Created: &f{created}"
+      - "&7Payment ref: &f{reference}"
+      - "&7Delivery: &f{delivery}"
+      - "&7Handled by: &f{admin}"
+      - ""
+      - "{actions}"
+    approved:
+      material: LIME_WOOL
+      name: "&e#{id} &8- {status_color}{status}"
+      lore:
+      - "&7Product: &f{product}"
+      - "&7Price: &f{price}"
+      - "&7Created: &f{created}"
+      - "&7Payment ref: &f{reference}"
+      - "&7Delivery: &f{delivery}"
+      - "&7Handled by: &f{admin}"
+      - ""
+      - "{actions}"
+    rejected:
+      material: RED_WOOL
+      name: "&e#{id} &8- {status_color}{status}"
+      lore:
+      - "&7Product: &f{product}"
+      - "&7Price: &f{price}"
+      - "&7Created: &f{created}"
+      - "&7Payment ref: &f{reference}"
+      - "&7Delivery: &f{delivery}"
+      - "&7Handled by: &f{admin}"
+      - ""
+      - "{actions}"
+    failed:
+      material: ORANGE_WOOL
+      name: "&e#{id} &8- {status_color}{status}"
+      lore:
+      - "&7Product: &f{product}"
+      - "&7Price: &f{price}"
+      - "&7Created: &f{created}"
+      - "&7Payment ref: &f{reference}"
+      - "&7Delivery: &f{delivery}"
+      - "&7Handled by: &f{admin}"
+      - ""
+      - "{actions}"
+
+# ---------------- Admin: orders ----------------
+# Same placeholders as 'orders' plus {filter} in the title.
+admin-orders:
+  title: "&8Orders &7({filter}) {page}/{pages}"
+  rows: 6
+  filler:
+    enabled: true
+    material: GRAY_STAINED_GLASS_PANE
+    name: " "
+  content-slots: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44]
+  buttons:
+    previous-page:
+      slot: 45
+      material: ARROW
+      name: "&ePrevious page"
+      lore:
+        - "&7Page {page}/{pages}"
+    back:
+      slot: 48
+      material: ARROW
+      name: "&7Back to admin menu"
+    close:
+      slot: 50
+      material: BARRIER
+      name: "&cClose"
+    next-page:
+      slot: 53
+      material: ARROW
+      name: "&eNext page"
+      lore:
+        - "&7Page {page}/{pages}"
+  items:
+    pending:
+      material: YELLOW_WOOL
+      name: "&e#{id} &8- {status_color}{status}"
+      lore:
+      - "&7Player: &f{player}"
+      - "&7Product: &f{product}"
+      - "&7Price: &f{price}"
+      - "&7Created: &f{created}"
+      - "&7Payment ref: &f{reference}"
+      - "&7Delivery: &f{delivery}"
+      - "&7Handled by: &f{admin}"
+      - ""
+      - "{actions}"
+    approved:
+      material: LIME_WOOL
+      name: "&e#{id} &8- {status_color}{status}"
+      lore:
+      - "&7Player: &f{player}"
+      - "&7Product: &f{product}"
+      - "&7Price: &f{price}"
+      - "&7Created: &f{created}"
+      - "&7Payment ref: &f{reference}"
+      - "&7Delivery: &f{delivery}"
+      - "&7Handled by: &f{admin}"
+      - ""
+      - "{actions}"
+    rejected:
+      material: RED_WOOL
+      name: "&e#{id} &8- {status_color}{status}"
+      lore:
+      - "&7Player: &f{player}"
+      - "&7Product: &f{product}"
+      - "&7Price: &f{price}"
+      - "&7Created: &f{created}"
+      - "&7Payment ref: &f{reference}"
+      - "&7Delivery: &f{delivery}"
+      - "&7Handled by: &f{admin}"
+      - ""
+      - "{actions}"
+    failed:
+      material: ORANGE_WOOL
+      name: "&e#{id} &8- {status_color}{status}"
+      lore:
+      - "&7Player: &f{player}"
+      - "&7Product: &f{product}"
+      - "&7Price: &f{price}"
+      - "&7Created: &f{created}"
+      - "&7Payment ref: &f{reference}"
+      - "&7Delivery: &f{delivery}"
+      - "&7Handled by: &f{admin}"
+      - ""
+      - "{actions}"
+
+# ---------------- Admin: main menu ----------------
+# Placeholders: {total} {pending} {approved} {rejected} {failed}
+admin:
+  title: "&8JStore Admin"
+  rows: 4
+  filler:
+    enabled: true
+    material: GRAY_STAINED_GLASS_PANE
+    name: " "
+  buttons:
+    pending:
+      slot: 10
+      material: YELLOW_WOOL
+      name: "&ePending orders"
+      lore:
+        - "&7{pending} waiting"
+        - "&7Click to view"
+    approved:
+      slot: 11
+      material: LIME_WOOL
+      name: "&aApproved orders"
+      lore:
+        - "&7{approved} approved"
+        - "&7Click to view"
+    rejected:
+      slot: 12
+      material: RED_WOOL
+      name: "&cRejected orders"
+      lore:
+        - "&7{rejected} rejected"
+        - "&7Click to view"
+    failed:
+      slot: 13
+      material: ORANGE_WOOL
+      name: "&6Failed deliveries"
+      lore:
+        - "&7{failed} need attention"
+        - "&7Click to view"
+    all:
+      slot: 14
+      material: BOOK
+      name: "&fAll orders"
+      lore:
+        - "&7{total} orders in total"
+        - "&7Click to view"
+    products:
+      slot: 15
+      material: CHEST
+      name: "&bProduct management"
+      lore:
+        - "&7Enable or disable products"
+    stats:
+      slot: 16
+      material: NETHER_STAR
+      name: "&dStatistics"
+      lore:
+        - "&7Orders and revenue"
+    reload:
+      slot: 29
+      material: REDSTONE
+      name: "&cReload configuration"
+      lore:
+        - "&7Same as /jstore reload"
+    back:
+      slot: 31
+      material: ARROW
+      name: "&7Back to the store"
+    close:
+      slot: 33
+      material: BARRIER
+      name: "&cClose"
+
+# ---------------- Admin: product management ----------------
+# Placeholders: {page} {pages} {total}.  Product item: {name} {id} {category} {price} {commands} {state}
+admin-products:
+  title: "&8Products &7- {page}/{pages}"
+  rows: 6
+  filler:
+    enabled: true
+    material: GRAY_STAINED_GLASS_PANE
+    name: " "
+  content-slots: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44]
+  buttons:
+    previous-page:
+      slot: 45
+      material: ARROW
+      name: "&ePrevious page"
+      lore:
+        - "&7Page {page}/{pages}"
+    back:
+      slot: 48
+      material: ARROW
+      name: "&7Back to admin menu"
+    close:
+      slot: 50
+      material: BARRIER
+      name: "&cClose"
+    next-page:
+      slot: 53
+      material: ARROW
+      name: "&eNext page"
+      lore:
+        - "&7Page {page}/{pages}"
+  items:
+    product:
+      name: "{name} &8[{state}&8]"
+      lore:
+        - "&7Category: &f{category}"
+        - "&7Id: &f{id}"
+        - "&7Price: &e{price}"
+        - "&7Delivery commands: &f{commands}"
+        - ""
+        - "&eClick to enable / disable"
+        - "&8Edit prices with /storeadmin setprice"
+
+# ---------------- Admin: statistics (display only) ----------------
+# Placeholders: {total} {pending} {approved} {rejected} {failed} {delivered} {revenue}
+stats:
+  title: "&8Store statistics"
+  rows: 3
+  filler:
+    enabled: true
+    material: GRAY_STAINED_GLASS_PANE
+    name: " "
+  buttons:
+    total:
+      slot: 10
+      material: PAPER
+      name: "&fTotal orders"
+      lore:
+        - "&7{total}"
+    pending:
+      slot: 11
+      material: YELLOW_WOOL
+      name: "&ePending"
+      lore:
+        - "&7{pending}"
+    approved:
+      slot: 12
+      material: LIME_WOOL
+      name: "&aApproved"
+      lore:
+        - "&7{approved}"
+    rejected:
+      slot: 13
+      material: RED_WOOL
+      name: "&cRejected"
+      lore:
+        - "&7{rejected}"
+    failed:
+      slot: 14
+      material: ORANGE_WOOL
+      name: "&6Failed deliveries"
+      lore:
+        - "&7{failed}"
+    delivered:
+      slot: 15
+      material: EMERALD
+      name: "&aDelivered orders"
+      lore:
+        - "&7{delivered}"
+    revenue:
+      slot: 16
+      material: GOLD_INGOT
+      name: "&6Revenue (delivered orders)"
+      lore:
+        - "&7{revenue}"
+    back:
+      slot: 20
+      material: ARROW
+      name: "&7Back to admin menu"
+    close:
+      slot: 24
+      material: BARRIER
+      name: "&cClose"
+

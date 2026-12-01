@@ -1,0 +1,64 @@
+# ============================================================
+#  JStore - products.yml
+#  Structure: categories -> <category id> -> products -> <product id>
+#  Ids may contain letters, digits, '_' and '-' (max 32 characters).
+#
+#  Category options:  name, material, slot, page, description
+#  Product options:   name, price, material, slot, page, description,
+#                     delivery-commands, enabled
+#
+#  slot  : inventory slot inside its page (0 = top-left). Optional - products without a
+#          valid slot are placed automatically in the next free slot.
+#  page  : menu page (default 1).
+#  enabled: false hides the product from players (default true).
+#
+#  Delivery commands run from the CONSOLE when an admin approves the order.
+#  Placeholders: %player% %uuid% %order_id% %product% %category% %price%
+#  The examples below need the plugins they call (LuckPerms, EssentialsX, PlayerPoints...).
+#  If a command fails, the order is marked FAILED and admins are told.
+# ============================================================
+
+categories:
+  ranks:
+    name: "&6Ranks"
+    material: DIAMOND
+    slot: 11
+    description:
+      - "&7Permanent server ranks"
+    products:
+      vip:
+        name: "&aVIP Rank"
+        price: 100
+        material: DIAMOND
+        slot: 11
+        description:
+          - "&7Colored chat and perks"
+        delivery-commands:
+          - "lp user %player% parent add vip"
+          - "eco give %player% 1000"
+      elite:
+        name: "&6Elite Rank"
+        price: 200
+        material: GOLD_INGOT
+        slot: 12
+        description:
+          - "&7Everything in VIP and more"
+        delivery-commands:
+          - "lp user %player% parent add elite"
+
+  currency:
+    name: "&eCoins"
+    material: GOLD_NUGGET
+    slot: 13
+    description:
+      - "&7Server currency"
+    products:
+      coins:
+        name: "&e1000 Coins"
+        price: 50
+        material: GOLD_NUGGET
+        slot: 13
+        description:
+          - "&7Instantly added to your balance"
+        delivery-commands:
+          - "points give %player% 1000"

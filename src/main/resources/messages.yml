@@ -1,0 +1,146 @@
+# ============================================================
+#  JStore - messages.yml
+#  Colour codes: &a &c ... and hex colours like &#FF8800.
+#  {prefix} is replaced by the prefix below. Other {placeholders} are listed per message.
+#  A message can be one line or a list of lines. An empty message ("") is not sent.
+# ============================================================
+
+prefix: "&6[JStore] &r"
+
+# ---------------- general ----------------
+no-permission: "{prefix}&cYou do not have permission to do that."
+players-only: "{prefix}&cThis command can only be used by a player."
+unknown-subcommand: "{prefix}&cUnknown subcommand. Try &e/jstore help&c."
+database-error: "{prefix}&cA database error occurred. Please tell an administrator. Nothing was changed."
+reload-success: "{prefix}&aConfiguration reloaded."
+reload-warnings: "{prefix}&eThe configuration has {count} warning(s). See the server console."
+# {error}
+reload-failed: "{prefix}&cReload failed, the previous configuration is still active: &f{error}"
+# {version}
+version: "{prefix}&7JStore version &f{version}"
+
+# ---------------- store ----------------
+store-opened: "{prefix}&aStore opened."
+store-empty: "{prefix}&eThe store has no products yet."
+invalid-product: "{prefix}&cThat product does not exist or is not available."
+payments-disabled: "{prefix}&cPurchases are currently disabled."
+# {max}
+order-limit-reached: "{prefix}&cYou already have {max} pending orders. Wait until they are handled."
+
+# ---------------- orders ----------------
+# Order placeholders: {id} {player} {product} {category} {price} {status} {reference} {admin} {created} {delivery} {error}
+order-created: "{prefix}&aOrder &e#{id} &acreated for &f{product} &7({price})&a."
+order-pending: "{prefix}&eYour order is awaiting approval. You will receive it after an administrator confirms your payment."
+invalid-order-id: "{prefix}&cInvalid order id. It must be a positive number."
+order-not-found: "{prefix}&cOrder not found."
+order-not-pending: "{prefix}&cThat order is no longer pending."
+order-wrong-state: "{prefix}&cOrder #{id} cannot be changed: its status is &f{status}&c."
+order-approved: "{prefix}&aOrder &e#{id} &aapproved. Delivering to &f{player}&a..."
+order-approved-player: "{prefix}&aYour order &e#{id} &a({product}) was approved!"
+order-rejected: "{prefix}&cOrder &e#{id} &crejected."
+order-rejected-player: "{prefix}&cYour order &e#{id} &c({product}) was rejected. Contact staff if you paid."
+order-retrying: "{prefix}&eRetrying delivery of order &f#{id}&e..."
+orders-usage: "{prefix}&cUsage: /storeorders [all|pending|approved|rejected|failed]"
+orders-empty: "{prefix}&7No orders found."
+# {total} {shown}
+orders-header: "{prefix}&7Showing the newest {shown} of {total} orders:"
+order-line: "&7#{id} &8[{status_color}{status}&8] &f{player} &7- &f{product} &7({price}) &8ref: {reference}"
+order-info:
+  - "&6--- Order #{id} ---"
+  - "&7Player: &f{player} &8({uuid})"
+  - "&7Product: &f{product} &8({category}/{product_id})"
+  - "&7Price: &f{price}"
+  - "&7Status: {status_color}{status} &7| Delivery: &f{delivery}"
+  - "&7Payment: &f{method} &7ref: &f{reference}"
+  - "&7Created: &f{created}"
+  - "&7Handled: &f{processed} &7by &f{admin}"
+  - "&7Last error: &f{error}"
+
+# ---------------- payment ----------------
+# Placeholders: {id} {product} {price} {upi_id}
+payment-instructions:
+  - "&6--- How to pay for order #{id} ---"
+  - "&7Amount: &e{price}"
+  - "&7UPI ID: &f{upi_id}"
+  - "&7Need the QR code? Use &e/storepay qr"
+  - "&7After paying, send your payment reference (UTR):"
+  - "&e/storepay {id} <reference>"
+  - "&cAn administrator will check the payment before approving. Do not pay twice."
+payment-reference-usage: "{prefix}&cUsage: /storepay <order_id> <reference>  or  /storepay qr"
+# {id} {reference}
+payment-reference-saved: "{prefix}&aReference &f{reference} &asaved for order &e#{id}&a. An administrator will verify it."
+payment-reference-invalid: "{prefix}&cInvalid reference. Use 4-32 letters, digits, '-', '_' or '/'."
+payment-reference-duplicate: "{prefix}&cThat reference is already used on another order."
+payment-qr-given: "{prefix}&aHere is the payment QR code. Hold it in your hand to scan it with your phone's camera."
+payment-qr-unavailable: "{prefix}&cNo payment QR code is configured."
+payment-qr-item-name: "&6Payment QR code"
+
+# ---------------- delivery ----------------
+delivery-success: "{prefix}&aOrder &e#{id} &adelivered to &f{player}&a."
+delivery-success-player: "{prefix}&aYour order &e#{id} &a({product}) has been delivered. Enjoy!"
+# {error} {done}
+delivery-failed:
+  - "{prefix}&cDELIVERY FAILED for order #{id} ({player}, {product})"
+  - "&c{error}"
+  - "&7Fix the problem, then run &e/storeadmin retry {id}"
+delivery-failed-player: "{prefix}&cThere was a problem delivering order &e#{id}&c. Staff have been notified."
+delivery-record-failed: "{prefix}&cOrder #{id}: commands ran but the database could not record it. Check the player manually before retrying!"
+
+# ---------------- staff notifications ----------------
+admin-new-order: "{prefix}&eNew order &f#{id} &efrom &f{player}&e: {product} ({price}). Use &f/storeadmin&e."
+# {count}
+admin-pending-join: "{prefix}&e{count} order(s) are waiting for approval. Use &f/storeadmin&e."
+
+# ---------------- products (admin) ----------------
+# {category} {product} {price}
+product-added: "{prefix}&aProduct &f{category}/{product} &aadded (disabled). Set its delivery commands in products.yml, run /jstore reload, then enable it."
+product-category-created: "{prefix}&aCategory &f{category} &acreated."
+product-exists: "{prefix}&cProduct {category}/{product} already exists."
+product-invalid-id: "{prefix}&cIds may only contain letters, digits, '_' and '-' (max 32 characters)."
+product-not-found: "{prefix}&cProduct {category}/{product} was not found."
+product-price-set: "{prefix}&aPrice of &f{category}/{product} &aset to &e{price}&a."
+product-enabled: "{prefix}&aProduct &f{category}/{product} &aenabled."
+product-disabled: "{prefix}&eProduct &f{category}/{product} &edisabled."
+product-cannot-enable: "{prefix}&cCannot enable {category}/{product}: it needs a price above 0 and at least one delivery command in products.yml."
+invalid-number: "{prefix}&cInvalid number."
+
+# ---------------- usage ----------------
+usage-approve: "{prefix}&cUsage: /storeadmin approve <order_id>"
+usage-reject: "{prefix}&cUsage: /storeadmin reject <order_id>"
+usage-retry: "{prefix}&cUsage: /storeadmin retry <order_id>"
+usage-info: "{prefix}&cUsage: /storeadmin info <order_id>"
+usage-add: "{prefix}&cUsage: /storeadmin add <category> <product> [price]"
+usage-setprice: "{prefix}&cUsage: /storeadmin setprice <category> <product> <price>"
+usage-enable: "{prefix}&cUsage: /storeadmin enable <category> <product>"
+usage-disable: "{prefix}&cUsage: /storeadmin disable <category> <product>"
+
+help-player:
+  - "&6--- JStore ---"
+  - "&e/store &7- open the store"
+  - "&e/storeorders &7- your orders"
+  - "&e/storepay <order_id> <reference> &7- send your payment reference"
+  - "&e/storepay qr &7- get the payment QR code"
+  - "&e/storehelp &7- this help"
+help-admin:
+  - "&6--- JStore staff ---"
+  - "&e/storeadmin &7- admin menu (jstore.admin)"
+  - "&e/storeadmin approve|reject|retry|info <order_id>"
+  - "&e/storeadmin add <category> <product> [price]"
+  - "&e/storeadmin setprice <category> <product> <price>"
+  - "&e/storeadmin enable|disable <category> <product>"
+  - "&e/storeorders [all|pending|approved|rejected|failed]"
+  - "&e/jstore reload &7- reload configuration"
+
+# ---------------- GUI texts ----------------
+gui-state-enabled: "&aENABLED"
+gui-state-disabled: "&cDISABLED"
+gui-click-left: "Left-click"
+gui-click-right: "Right-click"
+gui-click-shift-left: "Shift + Left-click"
+gui-click-shift-right: "Shift + Right-click"
+# {approve_click} {reject_click}
+gui-hint-approve: "&a{approve_click}: approve and deliver"
+gui-hint-reject: "&c{reject_click}: reject"
+gui-hint-retry: "&e{approve_click}: retry delivery"
+# {id}
+gui-hint-pay: "&7Paid? Send &e/storepay {id} <reference>"

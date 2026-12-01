@@ -1,0 +1,67 @@
+name: JStore
+version: '${project.version}'
+main: com.jstore.JStorePlugin
+# 1.21 is the oldest supported API. Newer servers (including the 26.x versions) load plugins with this api-version.
+api-version: '1.21'
+author: JStore
+description: In-game store with GUI menus, admin-approved orders and console-command delivery.
+
+commands:
+  store:
+    description: Open the store
+    usage: /store
+    permission: jstore.use
+  storeorders:
+    description: View your orders (admins can view all orders)
+    usage: /storeorders [all|pending|approved|rejected|failed]
+    permission: jstore.use
+  storehelp:
+    description: Show store commands
+    usage: /storehelp
+    permission: jstore.use
+  storepay:
+    description: Submit a payment reference or get the payment QR code
+    usage: /storepay <order_id> <reference> | /storepay qr
+    permission: jstore.use
+  jstore:
+    description: JStore main command
+    usage: /jstore <help|version|reload>
+    permission: jstore.use;jstore.reload
+  storeadmin:
+    description: Store administration
+    usage: /storeadmin [approve|reject|retry|info|add|setprice|enable|disable]
+    permission: jstore.admin;jstore.approve;jstore.reject;jstore.add;jstore.reload;jstore.orders
+
+permissions:
+  jstore.use:
+    description: Use the store and view your own orders
+    default: true
+  jstore.orders:
+    description: View all orders
+    default: op
+  jstore.approve:
+    description: Approve orders (and retry failed deliveries)
+    default: op
+  jstore.reject:
+    description: Reject orders
+    default: op
+  jstore.admin:
+    description: Open the administration GUI
+    default: op
+  jstore.add:
+    description: Add and edit products
+    default: op
+  jstore.reload:
+    description: Reload configuration files
+    default: op
+  jstore.*:
+    description: All JStore permissions
+    default: op
+    children:
+      jstore.use: true
+      jstore.orders: true
+      jstore.approve: true
+      jstore.reject: true
+      jstore.admin: true
+      jstore.add: true
+      jstore.reload: true

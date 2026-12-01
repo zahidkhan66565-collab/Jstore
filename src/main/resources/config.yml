@@ -1,0 +1,43 @@
+# ============================================================
+#  JStore - config.yml
+#  Run /jstore reload after editing (database settings need a restart).
+# ============================================================
+
+store:
+  # How prices are displayed. {amount} is replaced by the number.
+  # Examples: "₹{amount}", "${amount}", "{amount} coins"
+  currency-format: "₹{amount}"
+
+database:
+  # Only "sqlite" is implemented in this version. MySQL/MariaDB can be added later
+  # without changing the rest of the plugin (see the DatabaseProvider interface).
+  type: sqlite
+  sqlite:
+    # File name inside plugins/JStore/ (no folders).
+    file: "jstore.db"
+
+orders:
+  # A player cannot have more PENDING orders than this (anti-spam).
+  max-pending-per-player: 5
+
+payment:
+  manual:
+    enabled: true
+    # Shown to players in the payment instructions ({upi_id} in messages.yml).
+    upi-id: "yourname@upi"
+    # Static QR code image, relative to plugins/JStore/ (png/jpg/gif). Leave empty to disable.
+    # Players receive it as an in-game map with /storepay qr.
+    qr-image: ""
+    # Refuse a payment reference that is already attached to another order.
+    reject-duplicate-references: true
+    # IMPORTANT: a payment reference or screenshot sent by a player is NOT proof of payment.
+    # An administrator must verify the money arrived in the real account before approving.
+
+admin:
+  # In the admin order list: Shift+Left-click approves, Shift+Right-click rejects.
+  # Set to false to use plain Left/Right click (easier on Bedrock, easier to misclick).
+  require-shift-click: true
+  # Tell online staff (jstore.approve) when a new order is created.
+  notify-on-new-order: true
+  # Tell staff (jstore.approve) how many orders are pending when they join.
+  notify-pending-on-join: true
