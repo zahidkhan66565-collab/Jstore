@@ -1,0 +1,59 @@
+# ============================================================
+#  JStore category file: plugins/JStore/category/<category id>.yml
+#  The file name is the category id (letters, digits, '_' and '-'). Products are listed inside this file.
+#
+#  Category options:  name, material, slot, page, description
+#  Product options:   name, price, sale-price, material, slot, page, description, enabled, giftable,
+#                     delivery-commands, refund-commands,
+#                     duration + expire-commands   (temporary product, for example "30d")
+#                     require-online               (wait until the receiving player joins)
+#                     limit-per-player, stock, cooldown   (purchase limits)
+#
+#  Delivery commands run from the CONSOLE when the order is approved/paid.
+#  Placeholders: %player% (receiver) %buyer% %uuid% %order_id% %product% %category% %price% %duration%
+#  Colours: &a legacy, &#RRGGBB, <#RRGGBB> and <gradient:#FF0000:#0000FF>text</gradient>
+# ============================================================
+
+name: "<gradient:#FFAA00:#FF5555>Ranks</gradient>"
+material: DIAMOND
+slot: 11
+description:
+  - "&7Permanent and temporary server ranks"
+products:
+  vip:
+    name: "<gradient:#55FF55:#00AA00>VIP Rank</gradient>"
+    price: 100
+    material: DIAMOND
+    slot: 11
+    description:
+      - "&7Colored chat and perks"
+    delivery-commands:
+      - "lp user %player% parent add vip"
+      - "eco give %player% 1000"
+    refund-commands:
+      - "lp user %player% parent remove vip"
+  elite:
+    name: "&6Elite Rank"
+    price: 200
+    sale-price: 150
+    material: GOLD_INGOT
+    slot: 12
+    description:
+      - "&7Everything in VIP and more"
+    delivery-commands:
+      - "lp user %player% parent add elite"
+    refund-commands:
+      - "lp user %player% parent remove elite"
+  vip-30d:
+    name: "&aVIP (30 days)"
+    price: 40
+    material: EMERALD
+    slot: 13
+    enabled: false          # example of a temporary rank: set to true after checking the commands
+    duration: 30d
+    description:
+      - "&7Rank for 30 days, renew any time"
+    delivery-commands:
+      - "lp user %player% parent add vip"
+    expire-commands:
+      - "lp user %player% parent remove vip"

@@ -1,0 +1,96 @@
+name: JStore
+version: '${project.version}'
+main: com.jstore.JStorePlugin
+# 1.21 is the oldest supported API. Newer servers (including the 26.x versions) load plugins with this api-version.
+api-version: '1.21'
+author: Developer_Jahid19
+softdepend: [PlaceholderAPI]
+description: In-game store with GUI menus, wallet, coupons, gifts, timed QR payments and admin-approved orders.
+
+commands:
+  store:
+    description: Open the store
+    usage: /store
+    permission: jstore.use
+  storeorders:
+    description: View your orders (staff can view all orders)
+    usage: /storeorders [cancel <id>]
+    permission: jstore.use
+  storehelp:
+    description: Show store commands
+    usage: /storehelp
+    permission: jstore.use
+  storepay:
+    description: Send a payment reference or get the payment QR code
+    usage: /storepay <order_id> <reference> | /storepay qr [order_id]
+    permission: jstore.use
+  storegift:
+    description: Buy a product for another player
+    usage: /storegift <player> <category> <product>
+    permission: jstore.gift
+  storecoupon:
+    description: Use a coupon code on your next purchase
+    usage: /storecoupon <code|clear>
+    permission: jstore.use
+  wallet:
+    description: Your store wallet
+    usage: /wallet [history|topup <amount>]
+    permission: jstore.use
+  jstore:
+    description: JStore main command
+    usage: /jstore <help|version|reload|check>
+    permission: jstore.use;jstore.reload
+  storeadmin:
+    description: Store administration
+    usage: /storeadmin [approve|reject|retry|refund|info|history|subs|add|setprice|setsale|enable|disable|coupon|wallet]
+    permission: jstore.admin;jstore.approve;jstore.reject;jstore.add;jstore.reload;jstore.orders;jstore.coupon;jstore.refund;jstore.wallet
+
+permissions:
+  jstore.use:
+    description: Use the store, own orders, wallet and coupons
+    default: true
+  jstore.gift:
+    description: Gift products to other players
+    default: true
+  jstore.orders:
+    description: View all orders, history and subscriptions
+    default: op
+  jstore.approve:
+    description: Approve orders, retry deliveries, receive new-order and failure alerts
+    default: op
+  jstore.reject:
+    description: Reject orders
+    default: op
+  jstore.refund:
+    description: Refund orders
+    default: op
+  jstore.admin:
+    description: Open the administration GUI
+    default: op
+  jstore.add:
+    description: Add and edit products
+    default: op
+  jstore.coupon:
+    description: Create and manage coupons
+    default: op
+  jstore.wallet:
+    description: Give or take wallet money from players
+    default: op
+  jstore.reload:
+    description: Reload configuration
+    default: op
+  jstore.*:
+    description: All JStore permissions
+    default: op
+    children:
+      jstore.use: true
+      jstore.gift: true
+      jstore.orders: true
+      jstore.approve: true
+      jstore.reject: true
+      jstore.refund: true
+      jstore.admin: true
+      jstore.add: true
+      jstore.coupon: true
+      jstore.wallet: true
+      jstore.reload: true

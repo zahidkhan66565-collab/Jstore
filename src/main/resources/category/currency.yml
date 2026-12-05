@@ -1,0 +1,16 @@
+# JStore category file (see ranks.yml for the list of options).
+name: "&eCoins"
+material: GOLD_NUGGET
+slot: 13
+description:
+  - "&7Server currency"
+products:
+  coins:
+    name: "&e1000 Coins"
+    price: 50
+    material: GOLD_NUGGET
+    slot: 13
+    description:
+      - "&7Instantly added to your balance"
+    delivery-commands:
+      - "points give %player% 1000"

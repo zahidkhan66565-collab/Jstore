@@ -1,0 +1,245 @@
+# ============================================================
+#  JStore - messages.yml
+#  Colours: &a legacy codes, &#RRGGBB, <#RRGGBB> and <gradient:#FF0000:#0000FF>text</gradient>.
+#  {prefix} is replaced by the prefix below. Other {placeholders} are listed per message.
+#  A message can be one line or a list of lines. An empty message ("") is not sent.
+# ============================================================
+
+prefix: "<gradient:#FFAA00:#FF5555>[JStore]</gradient> &r"
+
+# ---------------- general ----------------
+no-permission: "{prefix}&cYou do not have permission to do that."
+players-only: "{prefix}&cThis command can only be used by a player."
+unknown-subcommand: "{prefix}&cUnknown subcommand. Try &e/jstore help&c."
+database-error: "{prefix}&cA database error occurred. Please tell an administrator. Nothing was changed."
+reload-success: "{prefix}&aConfiguration reloaded."
+reload-warnings: "{prefix}&eThe configuration has {count} warning(s). Use &f/jstore check &eto list them."
+reload-failed: "{prefix}&cReload failed, the previous configuration is still active: &f{error}"
+check-no-errors: "{prefix}&aNo problems found in the configuration."
+version: "{prefix}&7JStore version &f{version} &7by &fDeveloper_Jahid19"
+player-not-found: "{prefix}&cPlayer {player} was not found (they must be online or have joined before)."
+invalid-number: "{prefix}&cInvalid number."
+
+# ---------------- store ----------------
+store-opened: "{prefix}&aStore opened."
+store-empty: "{prefix}&eThe store has no products yet."
+invalid-product: "{prefix}&cThat product does not exist or is not available."
+payments-disabled: "{prefix}&cPurchases are currently disabled."
+order-limit-reached: "{prefix}&cYou already have {max} pending orders. Wait until they are handled."
+product-out-of-stock: "{prefix}&cThat product is out of stock."
+product-player-limit: "{prefix}&cYou (or the receiving player) already reached the purchase limit for this product."
+product-cooldown: "{prefix}&cYou can buy this product again in &f{time}&c."
+
+# ---------------- gifts ----------------
+gift-not-allowed: "{prefix}&cGifts are not available for this product."
+gift-player-not-found: "{prefix}&cPlayer {player} was not found. They must be online or have joined the server before."
+gift-self: "{prefix}&cYou cannot gift to yourself. Use the normal purchase."
+gui-gift-note: "&dThis is a gift for &f{recipient}&d."
+
+# ---------------- coupons ----------------
+coupons-disabled: "{prefix}&cCoupons are disabled."
+coupon-not-found: "{prefix}&cThat coupon does not exist."
+coupon-disabled: "{prefix}&cThat coupon is disabled."
+coupon-expired: "{prefix}&cThat coupon has expired."
+coupon-exhausted: "{prefix}&cThat coupon was used too many times."
+coupon-player-limit: "{prefix}&cYou already used that coupon the maximum number of times."
+coupon-not-applicable: "{prefix}&cThat coupon cannot be used for this product."
+coupon-applied: "{prefix}&aCoupon &f{code} &aarmed: &e{discount} &aoff your next purchase."
+coupon-removed: "{prefix}&7Coupon removed."
+usage-coupon: "{prefix}&cUsage: /storecoupon <code>   (or /storecoupon clear)"
+gui-coupon-active: "&aCoupon {code}: -{discount}"
+gui-coupon-problem: "&cCoupon {coupon} cannot be used ({problem})"
+
+# ---------------- wallet ----------------
+wallet-disabled: "{prefix}&cThe wallet is disabled."
+wallet-balance: "{prefix}&7Your wallet balance: &a{balance}"
+wallet-insufficient: "{prefix}&cNot enough wallet money (balance {balance}). Use &e/wallet topup <amount>&c."
+wallet-topup-range: "{prefix}&cTop-up amount must be between &f{min} &cand &f{max}&c."
+wallet-history-empty: "{prefix}&7No wallet activity yet."
+wallet-history-header: "{prefix}&7Your latest wallet activity:"
+wallet-history-line: "&7{time} &f{amount} &8(balance {balance}) &7{reason} {order}"
+usage-topup: "{prefix}&cUsage: /wallet topup <amount>"
+usage-wallet: "{prefix}&cUsage: /wallet [history|topup <amount>]"
+topup-created: "{prefix}&aTop-up order &e#{id} &acreated for &f{price}&a."
+topup-approved: "{prefix}&aTop-up #{id} approved. {player}'s wallet is now &f{balance}&a."
+order-paid-wallet: "{prefix}&aOrder &e#{id} &apaid with your wallet ({price}). Delivering ..."
+order-free: "{prefix}&aOrder &e#{id} &ais free with your coupon. Delivering ..."
+refund-wallet-credited: "{prefix}&7The money was credited to the buyer's wallet."
+
+# ---------------- orders ----------------
+# Order placeholders: {id} {player}/{buyer} {recipient} {gift} {product} {category} {price} {original_price}
+# {discount} {coupon} {status} {reference} {admin} {reason} {created} {delivery} {error}
+order-created: "{prefix}&aOrder &e#{id} &acreated for &f{product} &7({price})&a."
+order-pending: "{prefix}&eYour order is awaiting approval. You will receive it after an administrator confirms your payment."
+invalid-order-id: "{prefix}&cInvalid order id. It must be a positive number."
+order-not-found: "{prefix}&cOrder not found."
+order-not-pending: "{prefix}&cThat order is no longer pending."
+order-wrong-state: "{prefix}&cOrder #{id} cannot be changed: its status is &f{status}&c."
+order-approved: "{prefix}&aOrder &e#{id} &aapproved. Delivering to &f{recipient}&a..."
+order-rejected: "{prefix}&cOrder &e#{id} &crejected."
+order-retrying: "{prefix}&eRetrying delivery of order &f#{id}&e..."
+order-refunded: "{prefix}&dOrder &e#{id} &drefunded."
+order-cancelled: "{prefix}&7Order #{id} cancelled."
+orders-usage: "{prefix}&cUsage: /storeorders [cancel <id> | all|pending|approved|rejected|failed|expired|cancelled|refunded]"
+usage-cancel: "{prefix}&cUsage: /storeorders cancel <order_id>"
+orders-empty: "{prefix}&7No orders found."
+orders-header: "{prefix}&7Showing the newest {shown} of {total} orders:"
+order-line: "&7#{id} &8[{status_color}{status}&8] &f{player}&7->&f{recipient} &7- &f{product} &7({price}) &8ref: {reference}"
+order-info:
+  - "&6--- Order #{id} ---"
+  - "&7Buyer: &f{player} &7Receiver: &f{recipient} &8({uuid})"
+  - "&7Product: &f{product} &8({category}/{product_id})"
+  - "&7Price: &f{price} &8(was {original_price}, discount {discount}, coupon {coupon})"
+  - "&7Status: {status_color}{status} &7| Delivery: &f{delivery}"
+  - "&7Payment: &f{method} &7ref: &f{reference}"
+  - "&7Created: &f{created}"
+  - "&7Handled: &f{processed} &7by &f{admin} &7reason: &f{reason}"
+  - "&7Last error: &f{error}"
+
+# ---------------- notifications to players (shown at once, or at the next join) ----------------
+notify-approved: "{prefix}&aYour order &e#{id} &a({product}) was approved!"
+notify-rejected: "{prefix}&cYour order &e#{id} &c({product}) was rejected. Reason: &f{reason}"
+notify-expired: "{prefix}&7Your order &e#{id} &7({product}) expired because it was not approved in time."
+notify-delivered: "{prefix}&aYour order &e#{id} &a({product}) has been delivered. Enjoy!"
+notify-delivery-failed: "{prefix}&cThere was a problem delivering order &e#{id}&c. Staff have been notified."
+notify-refunded: "{prefix}&dYour order &e#{id} &d({product}) was refunded."
+notify-gift-received: "{prefix}&dYou received &f{product} &das a gift from &f{buyer}&d!"
+notify-gift-delivered: "{prefix}&aYour gift &f{product} &afor &f{recipient} &awas delivered."
+notify-wallet-credited: "{prefix}&aYour wallet was credited with &f{price}&a. Check it with /wallet."
+notify-subscription-ended: "{prefix}&eYour &f{product} &ehas ended. Buy it again in /store to renew."
+notify-subscription-reminder: "{prefix}&eYour &f{product} &eends soon. Renew it in /store before it runs out."
+
+# ---------------- payment ----------------
+# Placeholders: {id} {product} {price} {upi_id}
+payment-instructions:
+  - "&6--- How to pay for order #{id} ---"
+  - "&7Amount: &e{price}"
+  - "&7UPI ID: &f{upi_id}"
+  - "&7QR code: &e/storepay qr &7(valid for a few minutes)"
+  - "&7After paying, send your payment reference (UTR):"
+  - "&e/storepay {id} <reference>"
+  - "&cAn administrator will check the payment before approving. Do not pay twice."
+payment-reference-usage: "{prefix}&cUsage: /storepay <order_id> <reference>  or  /storepay qr [order_id]"
+payment-reference-saved: "{prefix}&aReference &f{reference} &asaved for order &e#{id}&a. An administrator will verify it."
+payment-reference-invalid: "{prefix}&cInvalid reference. Check the number from your payment app and try again."
+payment-reference-duplicate: "{prefix}&cThat reference is already used on another order."
+payment-qr-unavailable: "{prefix}&cNo payment QR code is available."
+qr-item-name: "&6Payment QR &7- order #{id} &e{price}"
+qr-item-lore:
+  - "&7Scan this with your UPI app."
+  - "&7Valid for &f{minutes}&7. It cannot be moved or dropped."
+qr-given: "{prefix}&aHold the QR map in your hand and scan it with your phone. It disappears in &f{minutes}&a."
+qr-expiring: "{prefix}&eYour payment QR disappears in &f{seconds}s&e. Get a new one with /storepay qr."
+qr-expired: "{prefix}&cYour payment QR expired. Use &e/storepay qr &cto get a new one."
+qr-no-space: "{prefix}&cFree one inventory slot, then use &e/storepay qr&c."
+qr-busy: "{prefix}&cAll QR maps are in use right now. Try again in a minute."
+
+# ---------------- delivery ----------------
+delivery-success: "{prefix}&aOrder &e#{id} &adelivered to &f{recipient}&a."
+delivery-waiting: "{prefix}&eOrder #{id} is paid. It will be delivered when &f{recipient} &ejoins the server."
+delivery-failed:
+  - "{prefix}&cDELIVERY FAILED for order #{id} ({recipient}, {product})"
+  - "&c{error}"
+  - "&7Fix the problem, then run &e/storeadmin retry {id}"
+delivery-record-failed: "{prefix}&cOrder #{id}: commands ran but the database could not record it. Check the player manually before retrying!"
+refund-no-commands: "{prefix}&7Order #{id}: this product has no refund-commands; take the item/rank away manually if needed."
+refund-commands-done: "{prefix}&7Refund commands for order #{id} ran."
+refund-command-failed: "{prefix}&cA refund command for order #{id} failed: &f{error}"
+subscription-failed: "{prefix}&c{player}'s &f{product} &ccould not be removed automatically: &f{error}"
+loyalty-unlocked: "{prefix}&6You reached the &f{tier} &6supporter tier. Thank you!"
+
+# ---------------- staff notifications ----------------
+admin-new-order: "{prefix}&eNew order &f#{id} &efrom &f{player}&e: {product} ({price}). Use &f/storeadmin&e."
+admin-pending-join: "{prefix}&e{count} order(s) are waiting for approval. Use &f/storeadmin&e."
+
+# ---------------- products (staff) ----------------
+product-added: "{prefix}&aProduct &f{category}/{product} &aadded (disabled). Add its delivery commands in plugins/JStore/category/{category}.yml, run /jstore reload, then enable it."
+product-category-created: "{prefix}&aCategory &f{category} &acreated."
+product-exists: "{prefix}&cProduct {category}/{product} already exists."
+product-invalid-id: "{prefix}&cIds may only contain letters, digits, '_' and '-' (max 32 characters)."
+product-not-found: "{prefix}&cProduct {category}/{product} was not found."
+product-price-set: "{prefix}&aPrice of &f{category}/{product} &aset to &e{price}&a."
+product-sale-set: "{prefix}&aSale price of &f{category}/{product} &aset to &e{price}&a."
+product-sale-removed: "{prefix}&7Sale removed from &f{category}/{product}&7."
+product-sale-invalid: "{prefix}&cThe sale price must be above 0 and below the normal price."
+product-enabled: "{prefix}&aProduct &f{category}/{product} &aenabled."
+product-disabled: "{prefix}&eProduct &f{category}/{product} &edisabled."
+product-cannot-enable: "{prefix}&cCannot enable {category}/{product}: it needs a price above 0 and at least one delivery command in its category file."
+
+# ---------------- coupons (staff) ----------------
+coupon-created: "{prefix}&aCoupon &f{code} &acreated: &e{value} &aoff (uses: {max_uses}, per player: {per_player}, expires: {expires})."
+coupon-exists: "{prefix}&cA coupon named {code} already exists."
+coupon-admin-deleted: "{prefix}&7Coupon {code} deleted."
+coupon-admin-enabled: "{prefix}&aCoupon {code} enabled."
+coupon-admin-disabled: "{prefix}&eCoupon {code} disabled."
+coupon-list-empty: "{prefix}&7There are no coupons yet."
+coupon-line: "&f{code} &7{value} off &8| uses {uses}/{max_uses} | expires {expires} | {state}"
+coupon-info:
+  - "&6--- Coupon {code} ---"
+  - "&7Discount: &f{value} &7({type}) &8limit to: {limit_to}"
+  - "&7Uses: &f{uses}/{max_uses} &7per player: &f{per_player} &7expires: &f{expires}"
+  - "&7State: {state}"
+  - "&7Creator: &f{creator} &7commission: &f{commission}"
+  - "&7Delivered orders: &f{orders} &7sales: &f{sales} &7commission due: &f{commission_due}"
+usage-coupon-admin: "{prefix}&cUsage: /storeadmin coupon <create|list|info|delete|enable|disable> ..."
+usage-coupon-create:
+  - "{prefix}&cUsage: /storeadmin coupon create <CODE> <percent|fixed> <value> [options]"
+  - "&7Options: uses=<n> per-player=<n> expires=<7d|12h> category=<id> product=<cat/prod> creator=<name> commission=<%>"
+
+# ---------------- wallet (staff) ----------------
+wallet-admin-balance: "{prefix}&7{player}'s wallet: &a{balance}"
+wallet-admin-ok: "{prefix}&aDone. {player}'s wallet is now &f{balance}&a."
+wallet-admin-insufficient: "{prefix}&c{player} only has {balance}."
+usage-wallet-admin: "{prefix}&cUsage: /storeadmin wallet <player> <give|take|balance> [amount]"
+
+# ---------------- subscriptions (staff) ----------------
+subs-empty: "{prefix}&7No temporary products found."
+subscription-line: "&7#{id} &f{player} &7- &f{product} &7ends {expires} &8[{status}]"
+
+# ---------------- usage ----------------
+usage-approve: "{prefix}&cUsage: /storeadmin approve <order_id>"
+usage-reject: "{prefix}&cUsage: /storeadmin reject <order_id> [reason]"
+usage-retry: "{prefix}&cUsage: /storeadmin retry <order_id>"
+usage-refund: "{prefix}&cUsage: /storeadmin refund <order_id> [wallet]"
+usage-info: "{prefix}&cUsage: /storeadmin info <order_id>"
+usage-history: "{prefix}&cUsage: /storeadmin history <player>"
+usage-subs: "{prefix}&cUsage: /storeadmin subs [player]"
+usage-add: "{prefix}&cUsage: /storeadmin add <category> <product> [price]"
+usage-setprice: "{prefix}&cUsage: /storeadmin setprice <category> <product> <price>"
+usage-setsale: "{prefix}&cUsage: /storeadmin setsale <category> <product> <price|off>"
+usage-enable: "{prefix}&cUsage: /storeadmin enable <category> <product>"
+usage-disable: "{prefix}&cUsage: /storeadmin disable <category> <product>"
+usage-gift: "{prefix}&cUsage: /storegift <player> <category> <product>"
+
+help-player:
+  - "&6--- JStore ---"
+  - "&e/store &7- open the store"
+  - "&e/storeorders &7- your orders (&e/storeorders cancel <id>&7)"
+  - "&e/storepay <order_id> <reference> &7- send your payment reference"
+  - "&e/storepay qr &7- get the payment QR code"
+  - "&e/storegift <player> <category> <product> &7- buy for a friend"
+  - "&e/storecoupon <code> &7- use a coupon"
+  - "&e/wallet [history|topup <amount>] &7- your store wallet"
+help-admin:
+  - "&6--- JStore staff ---"
+  - "&e/storeadmin &7- admin menu"
+  - "&e/storeadmin approve|retry|info <id> &7, &ereject <id> [reason] &7, &erefund <id> [wallet]"
+  - "&e/storeadmin history <player> &7, &esubs [player]"
+  - "&e/storeadmin add <category> <product> [price] &7, &esetprice &7, &esetsale &7, &eenable|disable"
+  - "&e/storeadmin coupon create|list|info|delete|enable|disable"
+  - "&e/storeadmin wallet <player> give|take|balance [amount]"
+  - "&e/storeorders [all|pending|...] &7, &e/jstore reload|check"
+
+# ---------------- GUI texts ----------------
+gui-state-enabled: "&aENABLED"
+gui-state-disabled: "&cDISABLED"
+gui-click-left: "Left-click"
+gui-click-right: "Right-click"
+gui-click-shift-left: "Shift + Left-click"
+gui-click-shift-right: "Shift + Right-click"
+gui-hint-approve: "&a{approve_click}: approve and deliver"
+gui-hint-reject: "&c{reject_click}: reject"
+gui-hint-retry: "&e{approve_click}: retry delivery"
+gui-hint-refund: "&d{reject_click}: refund"
+gui-hint-cancel: "&7Shift + Right-click: cancel this order"
+gui-hint-pay: "&7Paid? Send &e/storepay {id} <reference>"

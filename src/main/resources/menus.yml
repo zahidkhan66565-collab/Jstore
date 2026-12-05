@@ -1,0 +1,710 @@
+# ============================================================
+#  JStore - menus.yml
+#  Every menu: title, rows (1-6), filler, content-slots, buttons, items.
+#  Slots count from 0 (top-left). Row r starts at slot r*9.
+#
+#  buttons : fixed buttons with a slot (close, back, next-page ...).
+#  items   : templates for generated entries (categories, products, orders, players, coupons).
+#  content-slots : slots used to place entries that have no explicit slot in the category file.
+#  Placeholders are written {like_this}; the comment above each menu lists the ones it supports.
+#  Colours: &a legacy, &#RRGGBB, <#RRGGBB> and <gradient:#FF0000:#0000FF>text</gradient>. No resource pack needed.
+# ============================================================
+
+# ---------------- Category list ----------------
+# Title: {page} {pages}.  Category item: {name} {id} {count} and the line {description}.
+main:
+  title: "<gradient:#FFAA00:#FF5555>JStore</gradient> &8- Categories"
+  rows: 3
+  filler:
+    enabled: true
+    material: GRAY_STAINED_GLASS_PANE
+    name: " "
+  content-slots: [10, 11, 12, 13, 14, 15, 16]
+  buttons:
+    previous-page:
+      slot: 18
+      material: ARROW
+      name: "&ePrevious page"
+      lore:
+        - "&7Page {page}/{pages}"
+    my-orders:
+      slot: 20
+      material: BOOK
+      name: "&bMy orders"
+      lore:
+        - "&7View your purchase orders"
+    close:
+      slot: 22
+      material: BARRIER
+      name: "&cClose"
+    admin-panel:
+      slot: 24
+      material: COMMAND_BLOCK
+      name: "&cAdmin panel"
+      lore:
+        - "&7Manage orders, products and coupons"
+    next-page:
+      slot: 26
+      material: ARROW
+      name: "&eNext page"
+      lore:
+        - "&7Page {page}/{pages}"
+  items:
+    category:
+      name: "{name}"
+      lore:
+        - "{description}"
+        - ""
+        - "&7Products: &f{count}"
+        - "&aClick to browse"
+
+# ---------------- Products of a category ----------------
+# Title: {category} {page} {pages}.  Product item: {name} {id} {category} {price} {old_price} and {description}.
+category:
+  title: "&8{category} &7- {page}/{pages}"
+  rows: 4
+  filler:
+    enabled: true
+    material: GRAY_STAINED_GLASS_PANE
+    name: " "
+  content-slots: [10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25]
+  buttons:
+    previous-page:
+      slot: 27
+      material: ARROW
+      name: "&ePrevious page"
+      lore:
+        - "&7Page {page}/{pages}"
+    back:
+      slot: 30
+      material: ARROW
+      name: "&7Back to categories"
+    close:
+      slot: 32
+      material: BARRIER
+      name: "&cClose"
+    next-page:
+      slot: 35
+      material: ARROW
+      name: "&eNext page"
+      lore:
+        - "&7Page {page}/{pages}"
+  items:
+    product:
+      name: "{name}"
+      lore:
+        - "{description}"
+        - ""
+        - "&7Price: &e{price} &8&m{old_price}"
+        - "&aClick to buy"
+
+# ---------------- Purchase confirmation ----------------
+# Placeholders: {product} {price} {regular_price} {discount} {coupon} {recipient} {gift} {wallet}
+# and the lines {description} {coupon_note} {gift_note}.
+confirm:
+  title: "&8Confirm purchase"
+  rows: 3
+  filler:
+    enabled: true
+    material: GRAY_STAINED_GLASS_PANE
+    name: " "
+  buttons:
+    confirm:
+      slot: 10
+      material: LIME_WOOL
+      name: "&aPay with UPI"
+      lore:
+        - "&7Buy &f{product} &7for &e{price}"
+        - "&7Staff approve it after your payment."
+        - "&7Nothing is delivered before that."
+    pay-wallet:
+      slot: 11
+      material: GOLD_INGOT
+      name: "&6Pay with wallet"
+      lore:
+        - "&7Balance: &f{wallet}"
+        - "&7Buy &f{product} &7for &e{price}"
+        - "&7Paid and delivered at once."
+    product-display:
+      slot: 13
+      material: PAPER
+      name: "{{name}}"
+      lore:
+        - "{{description}}"
+        - ""
+        - "&7Price: &e{{price}} &8&m{{old_price}}"
+        - "{{coupon_note}}"
+        - "{{gift_note}}"
+    gift:
+      slot: 15
+      material: CHEST
+      name: "&dBuy as a gift"
+      lore:
+        - "&7Choose a friend who receives it."
+    cancel:
+      slot: 16
+      material: RED_WOOL
+      name: "&cCancel"
+
+# ---------------- Gift: choose the player ----------------
+# Title: {page} {pages} {total}.  Player item: {player}.
+gift:
+  title: "&8Gift to ... &7{page}/{pages}"
+  rows: 6
+  filler:
+    enabled: true
+    material: GRAY_STAINED_GLASS_PANE
+    name: " "
+  content-slots: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44]
+  buttons:
+    previous-page:
+      slot: 45
+      material: ARROW
+      name: "&ePrevious page"
+      lore:
+        - "&7Page {page}/{pages}"
+    info:
+      slot: 47
+      material: BOOK
+      name: "&7Friend offline?"
+      lore:
+        - "&7Use &f/storegift <player> <category> <product>"
+        - "&7to gift to a player who is not online."
+    back:
+      slot: 48
+      material: ARROW
+      name: "&7Back"
+    close:
+      slot: 50
+      material: BARRIER
+      name: "&cClose"
+    next-page:
+      slot: 53
+      material: ARROW
+      name: "&eNext page"
+      lore:
+        - "&7Page {page}/{pages}"
+  items:
+    player:
+      name: "&e{player}"
+      lore:
+        - "&aClick to gift to {player}"
+
+# ---------------- My orders (player) ----------------
+# Title: {page} {pages} {total}.  Order items: {id} {player} {recipient} {product} {category} {price}
+# {coupon} {status} {status_color} {created} {processed} {admin} {reason} {reference} {delivery} {error}
+# and the line {actions}.
+orders:
+  title: "&8My orders &7- {page}/{pages}"
+  rows: 6
+  filler:
+    enabled: true
+    material: GRAY_STAINED_GLASS_PANE
+    name: " "
+  content-slots: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44]
+  buttons:
+    previous-page:
+      slot: 45
+      material: ARROW
+      name: "&ePrevious page"
+      lore:
+        - "&7Page {page}/{pages}"
+    back:
+      slot: 48
+      material: ARROW
+      name: "&7Back to the store"
+    close:
+      slot: 50
+      material: BARRIER
+      name: "&cClose"
+    next-page:
+      slot: 53
+      material: ARROW
+      name: "&eNext page"
+      lore:
+        - "&7Page {page}/{pages}"
+  items:
+    pending:
+      material: YELLOW_WOOL
+      name: "&e#{id} &8- {status_color}{status}"
+      lore:
+        - "&7Receiver: &f{recipient}"
+        - "&7Product: &f{product}"
+        - "&7Price: &f{price} &8(coupon {coupon})"
+        - "&7Created: &f{created}"
+        - "&7Payment ref: &f{reference}"
+        - "&7Delivery: &f{delivery}"
+        - "&7Handled by: &f{admin}"
+        - "&7Reason: &f{reason}"
+        - ""
+        - "{actions}"
+    approved:
+      material: LIME_WOOL
+      name: "&e#{id} &8- {status_color}{status}"
+      lore:
+        - "&7Receiver: &f{recipient}"
+        - "&7Product: &f{product}"
+        - "&7Price: &f{price} &8(coupon {coupon})"
+        - "&7Created: &f{created}"
+        - "&7Payment ref: &f{reference}"
+        - "&7Delivery: &f{delivery}"
+        - "&7Handled by: &f{admin}"
+        - "&7Reason: &f{reason}"
+        - ""
+        - "{actions}"
+    rejected:
+      material: RED_WOOL
+      name: "&e#{id} &8- {status_color}{status}"
+      lore:
+        - "&7Receiver: &f{recipient}"
+        - "&7Product: &f{product}"
+        - "&7Price: &f{price} &8(coupon {coupon})"
+        - "&7Created: &f{created}"
+        - "&7Payment ref: &f{reference}"
+        - "&7Delivery: &f{delivery}"
+        - "&7Handled by: &f{admin}"
+        - "&7Reason: &f{reason}"
+        - ""
+        - "{actions}"
+    failed:
+      material: ORANGE_WOOL
+      name: "&e#{id} &8- {status_color}{status}"
+      lore:
+        - "&7Receiver: &f{recipient}"
+        - "&7Product: &f{product}"
+        - "&7Price: &f{price} &8(coupon {coupon})"
+        - "&7Created: &f{created}"
+        - "&7Payment ref: &f{reference}"
+        - "&7Delivery: &f{delivery}"
+        - "&7Handled by: &f{admin}"
+        - "&7Reason: &f{reason}"
+        - ""
+        - "{actions}"
+    expired:
+      material: GRAY_WOOL
+      name: "&e#{id} &8- {status_color}{status}"
+      lore:
+        - "&7Receiver: &f{recipient}"
+        - "&7Product: &f{product}"
+        - "&7Price: &f{price} &8(coupon {coupon})"
+        - "&7Created: &f{created}"
+        - "&7Payment ref: &f{reference}"
+        - "&7Delivery: &f{delivery}"
+        - "&7Handled by: &f{admin}"
+        - "&7Reason: &f{reason}"
+        - ""
+        - "{actions}"
+    cancelled:
+      material: LIGHT_GRAY_WOOL
+      name: "&e#{id} &8- {status_color}{status}"
+      lore:
+        - "&7Receiver: &f{recipient}"
+        - "&7Product: &f{product}"
+        - "&7Price: &f{price} &8(coupon {coupon})"
+        - "&7Created: &f{created}"
+        - "&7Payment ref: &f{reference}"
+        - "&7Delivery: &f{delivery}"
+        - "&7Handled by: &f{admin}"
+        - "&7Reason: &f{reason}"
+        - ""
+        - "{actions}"
+    refunded:
+      material: PURPLE_WOOL
+      name: "&e#{id} &8- {status_color}{status}"
+      lore:
+        - "&7Receiver: &f{recipient}"
+        - "&7Product: &f{product}"
+        - "&7Price: &f{price} &8(coupon {coupon})"
+        - "&7Created: &f{created}"
+        - "&7Payment ref: &f{reference}"
+        - "&7Delivery: &f{delivery}"
+        - "&7Handled by: &f{admin}"
+        - "&7Reason: &f{reason}"
+        - ""
+        - "{actions}"
+
+# ---------------- Admin: orders ----------------
+# Same placeholders as 'orders' plus {filter} in the title.
+admin-orders:
+  title: "&8Orders &7({filter}) {page}/{pages}"
+  rows: 6
+  filler:
+    enabled: true
+    material: GRAY_STAINED_GLASS_PANE
+    name: " "
+  content-slots: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44]
+  buttons:
+    previous-page:
+      slot: 45
+      material: ARROW
+      name: "&ePrevious page"
+      lore:
+        - "&7Page {page}/{pages}"
+    back:
+      slot: 48
+      material: ARROW
+      name: "&7Back to admin menu"
+    close:
+      slot: 50
+      material: BARRIER
+      name: "&cClose"
+    next-page:
+      slot: 53
+      material: ARROW
+      name: "&eNext page"
+      lore:
+        - "&7Page {page}/{pages}"
+  items:
+    pending:
+      material: YELLOW_WOOL
+      name: "&e#{id} &8- {status_color}{status}"
+      lore:
+        - "&7Buyer: &f{player}"
+        - "&7Receiver: &f{recipient}"
+        - "&7Product: &f{product}"
+        - "&7Price: &f{price} &8(coupon {coupon})"
+        - "&7Created: &f{created}"
+        - "&7Payment ref: &f{reference}"
+        - "&7Delivery: &f{delivery}"
+        - "&7Handled by: &f{admin}"
+        - "&7Reason: &f{reason}"
+        - ""
+        - "{actions}"
+    approved:
+      material: LIME_WOOL
+      name: "&e#{id} &8- {status_color}{status}"
+      lore:
+        - "&7Buyer: &f{player}"
+        - "&7Receiver: &f{recipient}"
+        - "&7Product: &f{product}"
+        - "&7Price: &f{price} &8(coupon {coupon})"
+        - "&7Created: &f{created}"
+        - "&7Payment ref: &f{reference}"
+        - "&7Delivery: &f{delivery}"
+        - "&7Handled by: &f{admin}"
+        - "&7Reason: &f{reason}"
+        - ""
+        - "{actions}"
+    rejected:
+      material: RED_WOOL
+      name: "&e#{id} &8- {status_color}{status}"
+      lore:
+        - "&7Buyer: &f{player}"
+        - "&7Receiver: &f{recipient}"
+        - "&7Product: &f{product}"
+        - "&7Price: &f{price} &8(coupon {coupon})"
+        - "&7Created: &f{created}"
+        - "&7Payment ref: &f{reference}"
+        - "&7Delivery: &f{delivery}"
+        - "&7Handled by: &f{admin}"
+        - "&7Reason: &f{reason}"
+        - ""
+        - "{actions}"
+    failed:
+      material: ORANGE_WOOL
+      name: "&e#{id} &8- {status_color}{status}"
+      lore:
+        - "&7Buyer: &f{player}"
+        - "&7Receiver: &f{recipient}"
+        - "&7Product: &f{product}"
+        - "&7Price: &f{price} &8(coupon {coupon})"
+        - "&7Created: &f{created}"
+        - "&7Payment ref: &f{reference}"
+        - "&7Delivery: &f{delivery}"
+        - "&7Handled by: &f{admin}"
+        - "&7Reason: &f{reason}"
+        - ""
+        - "{actions}"
+    expired:
+      material: GRAY_WOOL
+      name: "&e#{id} &8- {status_color}{status}"
+      lore:
+        - "&7Buyer: &f{player}"
+        - "&7Receiver: &f{recipient}"
+        - "&7Product: &f{product}"
+        - "&7Price: &f{price} &8(coupon {coupon})"
+        - "&7Created: &f{created}"
+        - "&7Payment ref: &f{reference}"
+        - "&7Delivery: &f{delivery}"
+        - "&7Handled by: &f{admin}"
+        - "&7Reason: &f{reason}"
+        - ""
+        - "{actions}"
+    cancelled:
+      material: LIGHT_GRAY_WOOL
+      name: "&e#{id} &8- {status_color}{status}"
+      lore:
+        - "&7Buyer: &f{player}"
+        - "&7Receiver: &f{recipient}"
+        - "&7Product: &f{product}"
+        - "&7Price: &f{price} &8(coupon {coupon})"
+        - "&7Created: &f{created}"
+        - "&7Payment ref: &f{reference}"
+        - "&7Delivery: &f{delivery}"
+        - "&7Handled by: &f{admin}"
+        - "&7Reason: &f{reason}"
+        - ""
+        - "{actions}"
+    refunded:
+      material: PURPLE_WOOL
+      name: "&e#{id} &8- {status_color}{status}"
+      lore:
+        - "&7Buyer: &f{player}"
+        - "&7Receiver: &f{recipient}"
+        - "&7Product: &f{product}"
+        - "&7Price: &f{price} &8(coupon {coupon})"
+        - "&7Created: &f{created}"
+        - "&7Payment ref: &f{reference}"
+        - "&7Delivery: &f{delivery}"
+        - "&7Handled by: &f{admin}"
+        - "&7Reason: &f{reason}"
+        - ""
+        - "{actions}"
+
+# ---------------- Admin: main menu ----------------
+# Placeholders: {total} {pending} {approved} {rejected} {failed} {expired} {cancelled} {refunded}
+admin:
+  title: "&8JStore Admin"
+  rows: 4
+  filler:
+    enabled: true
+    material: GRAY_STAINED_GLASS_PANE
+    name: " "
+  buttons:
+    pending:
+      slot: 10
+      material: YELLOW_WOOL
+      name: "&ePending orders"
+      lore:
+        - "&7{pending} waiting"
+        - "&7Click to view"
+    approved:
+      slot: 11
+      material: LIME_WOOL
+      name: "&aApproved orders"
+      lore:
+        - "&7{approved} approved"
+        - "&7Click to view"
+    rejected:
+      slot: 12
+      material: RED_WOOL
+      name: "&cRejected orders"
+      lore:
+        - "&7{rejected} rejected"
+        - "&7Click to view"
+    failed:
+      slot: 13
+      material: ORANGE_WOOL
+      name: "&6Failed deliveries"
+      lore:
+        - "&7{failed} need attention"
+        - "&7Click to view"
+    all:
+      slot: 14
+      material: BOOK
+      name: "&fAll orders"
+      lore:
+        - "&7{total} orders in total"
+        - "&7Click to view"
+    products:
+      slot: 15
+      material: CHEST
+      name: "&bProduct management"
+      lore:
+        - "&7Enable or disable products"
+    coupons:
+      slot: 16
+      material: NAME_TAG
+      name: "&dCoupons"
+      lore:
+        - "&7Enable or disable coupons"
+    stats:
+      slot: 22
+      material: NETHER_STAR
+      name: "&dStatistics"
+      lore:
+        - "&7Orders and revenue"
+    reload:
+      slot: 29
+      material: REDSTONE
+      name: "&cReload configuration"
+      lore:
+        - "&7Same as /jstore reload"
+    back:
+      slot: 31
+      material: ARROW
+      name: "&7Back to the store"
+    close:
+      slot: 33
+      material: BARRIER
+      name: "&cClose"
+
+# ---------------- Admin: product management ----------------
+# Title: {page} {pages} {total}.  Product item: {name} {id} {category} {price} {commands} {state}
+admin-products:
+  title: "&8Products &7- {page}/{pages}"
+  rows: 6
+  filler:
+    enabled: true
+    material: GRAY_STAINED_GLASS_PANE
+    name: " "
+  content-slots: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44]
+  buttons:
+    previous-page:
+      slot: 45
+      material: ARROW
+      name: "&ePrevious page"
+      lore:
+        - "&7Page {page}/{pages}"
+    back:
+      slot: 48
+      material: ARROW
+      name: "&7Back to admin menu"
+    close:
+      slot: 50
+      material: BARRIER
+      name: "&cClose"
+    next-page:
+      slot: 53
+      material: ARROW
+      name: "&eNext page"
+      lore:
+        - "&7Page {page}/{pages}"
+  items:
+    product:
+      name: "{name} &8[{state}&8]"
+      lore:
+        - "&7Category: &f{category}"
+        - "&7Id: &f{id}"
+        - "&7Price: &e{price}"
+        - "&7Delivery commands: &f{commands}"
+        - ""
+        - "&eClick to enable / disable"
+        - "&8Edit prices with /storeadmin setprice"
+
+# ---------------- Admin: coupons ----------------
+# Title: {page} {pages} {total}.  Coupon item: {code} {type} {value} {uses} {max_uses} {per_player}
+# {expires} {creator} {limit_to} {state}
+admin-coupons:
+  title: "&8Coupons &7- {page}/{pages}"
+  rows: 6
+  filler:
+    enabled: true
+    material: GRAY_STAINED_GLASS_PANE
+    name: " "
+  content-slots: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44]
+  buttons:
+    previous-page:
+      slot: 45
+      material: ARROW
+      name: "&ePrevious page"
+      lore:
+        - "&7Page {page}/{pages}"
+    back:
+      slot: 48
+      material: ARROW
+      name: "&7Back to admin menu"
+    close:
+      slot: 50
+      material: BARRIER
+      name: "&cClose"
+    next-page:
+      slot: 53
+      material: ARROW
+      name: "&eNext page"
+      lore:
+        - "&7Page {page}/{pages}"
+  items:
+    coupon:
+      material: NAME_TAG
+      name: "&f{code} &8[{state}&8]"
+      lore:
+        - "&7Discount: &e{value}"
+        - "&7Uses: &f{uses}/{max_uses} &7per player: &f{per_player}"
+        - "&7Expires: &f{expires}"
+        - "&7Limited to: &f{limit_to}"
+        - "&7Creator: &f{creator}"
+        - ""
+        - "&eClick to enable / disable"
+        - "&8Create or delete with /storeadmin coupon"
+
+# ---------------- Admin: statistics (display only) ----------------
+# Placeholders: {total} {pending} {approved} {rejected} {failed} {expired} {cancelled} {refunded} {delivered} {revenue}
+stats:
+  title: "&8Store statistics"
+  rows: 4
+  filler:
+    enabled: true
+    material: GRAY_STAINED_GLASS_PANE
+    name: " "
+  buttons:
+    total:
+      slot: 10
+      material: PAPER
+      name: "&fTotal orders"
+      lore:
+        - "&7{total}"
+    pending:
+      slot: 11
+      material: YELLOW_WOOL
+      name: "&ePending"
+      lore:
+        - "&7{pending}"
+    approved:
+      slot: 12
+      material: LIME_WOOL
+      name: "&aApproved"
+      lore:
+        - "&7{approved}"
+    rejected:
+      slot: 13
+      material: RED_WOOL
+      name: "&cRejected"
+      lore:
+        - "&7{rejected}"
+    failed:
+      slot: 14
+      material: ORANGE_WOOL
+      name: "&6Failed deliveries"
+      lore:
+        - "&7{failed}"
+    expired:
+      slot: 15
+      material: GRAY_WOOL
+      name: "&7Expired"
+      lore:
+        - "&7{expired}"
+    cancelled:
+      slot: 16
+      material: LIGHT_GRAY_WOOL
+      name: "&8Cancelled"
+      lore:
+        - "&7{cancelled}"
+    refunded:
+      slot: 19
+      material: PURPLE_WOOL
+      name: "&dRefunded"
+      lore:
+        - "&7{refunded}"
+    delivered:
+      slot: 20
+      material: EMERALD
+      name: "&aDelivered orders"
+      lore:
+        - "&7{delivered}"
+    revenue:
+      slot: 21
+      material: GOLD_INGOT
+      name: "&6Revenue (money received)"
+      lore:
+        - "&7{revenue}"
+        - "&8Delivered orders paid by UPI, plus top-ups"
+    back:
+      slot: 30
+      material: ARROW
+      name: "&7Back to admin menu"
+    close:
+      slot: 32
+      material: BARRIER
+      name: "&cClose"
+

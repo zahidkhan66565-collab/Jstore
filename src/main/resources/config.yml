@@ -1,0 +1,118 @@
+# ============================================================
+#  JStore - config.yml
+#  Run /jstore reload after editing (database settings need a restart).
+#  Secrets (Telegram token, Discord webhook) live in secrets.yml, not here.
+# ============================================================
+
+store:
+  # How prices are displayed. {amount} is replaced by the number.
+  # Examples: "₹{amount}", "${amount}", "{amount} coins"
+  currency-format: "₹{amount}"
+  # The big green JStore message in the console when the plugin loads.
+  startup-banner: true
+
+database:
+  # Only "sqlite" is implemented in this version. The code is prepared for MySQL/MariaDB later.
+  type: sqlite
+  sqlite:
+    # File name inside plugins/JStore/ (no folders).
+    file: "jstore.db"
+  backup:
+    # One copy per day in plugins/JStore/backups/, the newest 'keep' copies are kept.
+    enabled: true
+    keep: 7
+
+orders:
+  # A player cannot have more PENDING orders than this (anti-spam).
+  max-pending-per-player: 5
+  # Pending orders that nobody approved are expired after this many minutes (0 = never).
+  expire-after-minutes: 120
+
+gifts:
+  # Players can buy products for other players (/storegift or the Gift button). Pay by the buyer, delivery to the friend.
+  enabled: true
+
+coupons:
+  # Players use codes with /storecoupon <code>. Staff create them with /storeadmin coupon create ...
+  enabled: true
+
+wallet:
+  # A balance players top up once (you approve the top-up), then buy instantly without waiting for approval.
+  enabled: true
+  min-topup: 10
+  max-topup: 10000
+
+payment:
+  manual:
+    enabled: true
+    # Your UPI ID, for example name@oksbi. It is also used to draw the QR code with the exact amount.
+    upi-id: "yourname@upi"
+    # Name shown in the player's UPI app when they scan the QR code.
+    payee-name: "Server Store"
+    # Players can only send payment references that match this pattern (regular expression).
+    # Default: 4-32 letters/digits/-/_//. For UPI UTR numbers you can use: "^[0-9]{12}$"
+    reference-pattern: "^[A-Za-z0-9][A-Za-z0-9_/-]{3,31}$"
+    # Refuse a payment reference that is already attached to another order.
+    reject-duplicate-references: true
+    # IMPORTANT: a payment reference or screenshot sent by a player is NOT proof of payment.
+    # An administrator must verify the money arrived in the real account before approving.
+  qr:
+    # auto    = dynamic QR (amount + order number inside) if upi-id is valid, otherwise the static image
+    # dynamic = always draw the QR from the UPI ID
+    # static  = use the image you put into the qr/ folder
+    # off     = no QR maps
+    mode: auto
+    # Folder inside plugins/JStore/. Put ONE image (png/jpg/gif) here; it is detected automatically within a minute.
+    folder: "qr"
+    # Give the QR map automatically after a player creates an order.
+    auto-give: true
+    # The map disappears after this many seconds (600 = 10 minutes), with a warning before.
+    duration-seconds: 600
+    warn-seconds: 60
+    # How many QR maps can be handed out at the same time (map ids are reused).
+    pool-size: 20
+    currency-code: "INR"
+
+admin:
+  # In the admin order list: Shift+Left-click approves, Shift+Right-click rejects.
+  # Set to false to use plain Left/Right click (easier on Bedrock, easier to misclick).
+  require-shift-click: true
+  # Tell online staff (jstore.approve) when a new order is created.
+  notify-on-new-order: true
+  # Tell staff (jstore.approve) how many orders are pending when they join.
+  notify-pending-on-join: true
+
+subscriptions:
+  # Temporary products (a product with 'duration') remind the player this many days before they end (0 = off).
+  reminder-days: 3
+
+loyalty:
+  # Spending tiers: when a player's delivered purchases reach 'spent', the commands run once.
+  enabled: false
+  tiers:
+    bronze:
+      spent: 500
+      commands:
+        - "lp user %player% parent add bronze-supporter"
+    silver:
+      spent: 2000
+      commands:
+        - "lp user %player% parent add silver-supporter"
+
+notifications:
+  # Put the webhook URL / bot token into secrets.yml.
+  discord:
+    enabled: false
+    events:
+      new-order: true
+      delivery-failed: true
+      approved: false
+  telegram:
+    # Approve or reject orders from your phone with buttons. Needs a bot token in secrets.yml.
+    enabled: false
+    # Telegram user ids allowed to use the buttons. Send /start to your bot to see your id.
+    admin-ids: []
+    events:
+      new-order: true
+      delivery-failed: true
+      approved: false
